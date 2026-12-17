@@ -9,3 +9,4 @@ test/*.zip
 coverage
 mocha.xml
 .nyc_output
+/sdk/fast-xml-parser.js

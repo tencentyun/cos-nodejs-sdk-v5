@@ -5,5 +5,7 @@
 coverage/
 demo/
 test/
+scripts/
+!/sdk/fast-xml-parser.js
 .prettierrc
 CHANGELOG.md

@@ -4431,8 +4431,13 @@ function _submitRequest(params, callback) {
         // 不对 body 进行转换，body 直接挂载返回
         if (rawBody && statusSuccess) return cb(null, { body: bodyBuf });
 
-        // 解析body，兼容 xml、json，解析失败时完整返回
-        var json = util.parseResBody(body);
+        // XML 格式错误或实体超限时，通过请求回调返回解析错误。
+        var json;
+        try {
+          json = util.parseResBody(body);
+        } catch (e) {
+          return cb(util.error(e));
+        }
 
         // 处理返回值
         var errorBody = json && json.Error;

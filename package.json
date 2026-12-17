@@ -5,11 +5,12 @@
   "main": "index.js",
   "types": "index.d.ts",
   "scripts": {
+    "prepare": "node scripts/build-xml.js",
     "prettier": "prettier --write sdk demo/demo.js test/test.js index.d.ts",
     "demo": "node demo/demo.js",
     "demo-sts": "node demo/demo-sts.js",
     "demo-sts-scope": "node demo/demo-sts-scope.js",
-    "test": "mocha test/test.js",
+    "test": "mocha test/xml.js test/test.js",
     "cov": "istanbul cover _mocha -- -u exports 'test/test.js'",
     "csp": "mocha test/csp.js"
   },
@@ -32,13 +33,14 @@
   "homepage": "https://github.com/tencentyun/cos-nodejs-sdk-v5#readme",
   "dependencies": {
     "cos-request": "^1.3.0",
-    "cos-fast-xml-parser": "^1.0.0",
     "mime-types": "^2.1.35"
   },
   "devDependencies": {
     "@types/node": "^14.14.20",
     "batch": "^0.6.1",
     "crc64-ecma182.js": "^1.0.0",
+    "esbuild": "0.28.2",
+    "fast-xml-parser": "5.12.1",
     "mocha": "^4.0.1",
     "prettier": "^3.0.1",
     "qcloud-cos-sts": "^3.1.1"

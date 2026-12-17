@@ -2,14 +2,17 @@
 
 var fs = require('fs');
 var crypto = require('crypto');
-var { XMLParser, XMLBuilder } = require('cos-fast-xml-parser');
+var { XMLParser, XMLBuilder } = require('./fast-xml-parser');
 var xmlParser = new XMLParser({
   ignoreDeclaration: true, // 忽略 XML 声明
   ignoreAttributes: true, // 忽略属性
   parseTagValue: false, // 关闭自动解析
   trimValues: false, // 关闭默认 trim
+  htmlEntities: {}, // v5 使用空的 HTML 实体表解码数字字符引用，同时保留 &copy; 等非 XML 实体
   processEntities: {
-    maxTotalExpansions: Infinity, // COS 返回的 XML 实体数量可能很多，不限制
+    // 限制文档声明的实体，避免大批量对象键中的标准转义字符耗尽配额。
+    appliesTo: 'external',
+    maxTotalExpansions: 1000,
   },
 });
 var xmlBuilder = new XMLBuilder();

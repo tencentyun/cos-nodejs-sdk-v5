@@ -46,6 +46,10 @@ cos.uploadFile(
 );
 ```
 
+## 源码开发
+
+从源码开发或打包时，请使用 Node.js 18 或以上版本运行 `npm install`。安装时的 `prepare` 脚本会生成兼容 Node.js 9 的 XML 模块。使用已发布的 npm 包无需执行此步骤。
+
 ## 说明文档
 
 [使用例子](demo/demo.js)
